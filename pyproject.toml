@@ -1,0 +1,9 @@
+[project]
+name = "monego-build"
+version = "0.0.0"
+description = "Rebuild the Monego OTFs at a scaled em"
+requires-python = ">=3.11"
+dependencies = ["fonttools==4.69.1"]
+
+[tool.uv]
+package = false

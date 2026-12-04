@@ -3,3 +3,10 @@
 *.vfbak
 *.psd
 *.rc
+.venv/
+__pycache__/
+packaging/src/
+packaging/pkg/
+packaging/otf-monego-git/
+packaging/*.pkg.tar.*
+packaging/.SRCINFO
