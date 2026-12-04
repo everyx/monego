@@ -1,0 +1,30 @@
+# Maintainer: everyx <lunt.luo@gmail.com>
+#
+# 字体已在仓库里构建好（dist/），这个包只做安装，不跑构建。
+# 不发布正式版，所以是 -git 包：pkgver 由 pkgver() 按提交数+哈希生成。
+
+pkgname=otf-monego-git
+pkgver=r30.7e44d56
+pkgrel=1
+pkgdesc='Monaco-inspired monospace font, Latin metrics tuned for mixed CJK typesetting'
+arch=('any')
+url='https://github.com/everyx/monego'
+license=('Unlicense')
+provides=('otf-monego')
+makedepends=('git')
+source=("$pkgname::git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+	cd "$srcdir/$pkgname"
+	# 提交数用于排序；哈希取「最后一次改动字体」的那个提交——它总早于 PKGBUILD
+	# 自身的提交，所以这个值能写死在文件里，不会因为自引用而永远对不上。
+	printf 'r%s.%s' "$(git rev-list --count HEAD)" \
+		"$(git log -1 --format=%h -- dist upstream)"
+}
+
+package() {
+	install -d "$pkgdir/usr/share/fonts/monego"
+	install -m644 "$srcdir/$pkgname"/dist/*.otf \
+		"$pkgdir/usr/share/fonts/monego/"
+}
